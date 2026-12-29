@@ -118,6 +118,11 @@ function injectFooter() {
 
 // ==================== Language Toggle ====================
 function syncLangMeta() {
+    // 独立英文静态文章页自带完整 head，避免 ?lang= 造成重复 URL
+    if (/-en\.html$/i.test(window.location.pathname)) {
+        document.documentElement.lang = 'en';
+        return;
+    }
     var lang = typeof getLang === 'function' ? getLang() : 'zh-TW';
     var isEn = lang === 'en';
     document.documentElement.lang = isEn ? 'en' : 'zh-Hant-HK';
@@ -161,9 +166,21 @@ function syncLangMeta() {
             else ogDesc.setAttribute('data-zh-og-desc', ogDesc.content);
         }
     }
+    document.querySelectorAll('[data-article-id]').forEach(function(a) {
+        var id = a.getAttribute('data-article-id');
+        a.href = (isEn ? 'news-' + id + '-en.html' : 'news-' + id + '.html');
+        a.textContent = isEn ? (a.getAttribute('data-article-en') || a.textContent) : (a.getAttribute('data-article-zh') || a.textContent);
+    });
 }
 
 function toggleLang() {
+    // 双语静态文章页直接切换到对应独立页面
+    var m = window.location.pathname.match(/^(.*\/)?news-([a-z0-9-]+?)(-en)?\.html$/i);
+    if (m) {
+        var cur = (typeof getLang === 'function' ? getLang() : 'zh-TW');
+        window.location.href = (m[1] || '/') + 'news-' + m[2] + (cur === 'zh-TW' ? '-en' : '') + '.html';
+        return;
+    }
     var newLang = (typeof getLang === 'function' ? getLang() : 'zh-TW') === 'zh-TW' ? 'en' : 'zh-TW';
     setLang(newLang);
     var langLabel = document.getElementById('langLabel');
