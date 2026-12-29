@@ -55,6 +55,7 @@ H3:常見問題 FAQ
 如需WiFi 7 AP、PoE++交換機與控制器的選型建議、現貨清單及報價，請聯絡鴻鵬集團技術團隊：電話 086-13713704797、電郵 info@helpyouinfo.com，或透過WhatsApp聯繫，我們提供由場勘到部署的一站式服務。
 
 ## English Draft
+
 H2:What Is the Right Way to Choose a WiFi 7 Enterprise Wireless Solution?
 
 The right way to choose a WiFi 7 enterprise wireless solution is to evaluate access points, PoE++ switching, controller architecture and 6GHz spectrum planning as one system, not as an isolated AP replacement. WiFi 7 (802.11be) introduces 320MHz channels, 4096-QAM modulation and Multi-Link Operation (MLO), allowing a single client to transmit across 2.4GHz, 5GHz and 6GHz simultaneously. For enterprises, the practical gain is stability under density rather than headline peak speed: 500+ user offices, smart manufacturing floors, convention centers, campuses and healthcare facilities can support more concurrent clients per AP.
@@ -75,18 +76,31 @@ H3:Related Products and Selection Coverage
 
 For procurement and tender comparison, the following enterprise wireless portfolio covers APs, switches, controllers, security gateways and endpoints: Cisco Catalyst 9165, Cisco Catalyst 9166, Cisco Catalyst 9300, C9300-48T, C9300-48P, C9300-48UXM, Cisco ISR 4451, Cisco DNA Center, Cisco SD-Access, Aruba 720 Series AP, Aruba 630 Series AP, Aruba CX 6300, Aruba 9200 Controller, H3C WA7630, H3C S6520, Huawei AirEngine 5760, Huawei AirEngine 6760, Huawei S5735, Huawei S6730, Ruijie RG-AP9861, Ruijie RG-S5760, Ruckus R770, Ruckus ZoneDirector, Ubiquiti UniFi U7 Pro, Ubiquiti UniFi Switch Pro, Fortinet FortiAP 431F, FortiGate 100F, FortiGate 60F, HPE Aruba Networking, Dell N3248TE, Dell PowerEdge R750, Juniper EX4400, Yealink MeetingBar A30, Poly Studio X70, Grandstream GWN7660, Logitech Rally Bar, Fanvil X7A, Avaya IP Phone, APC Smart-UPS 3000VA. Technical terms include 802.11be, WiFi 7 AP, WiFi 6E, WiFi 6, 6GHz, 320MHz, 4096-QAM, MLO, OFDMA, MU-MIMO, PoE++, 802.3bt, UPOE, PoE+, 2.5GbE, 10GBASE-T, 25G uplink, 40G uplink, StackWise-480, MACsec, VXLAN, EVPN, SD-WAN, Zero Trust, CAPWAP, wireless controller, high-density AP placement, seamless roaming, AI RF optimization, VLAN, QoS, WPA3 and LTE/5G failover. See our products catalog and enterprise wireless solutions for detailed specifications.
 
+H2:Designing WiFi 7 for dense multi-tenant buildings in Hong Kong, China
+
+High-density urban buildings create challenges that a laboratory speed test never reveals. In commercial towers, hospitals, shopping complexes and manufacturing floors across Hong Kong, China, reinforced concrete, metal partitions, lift shafts and dense neighboring networks drive co-channel interference and unpredictable roaming. A WiFi 7 design therefore starts with a calibrated RF survey and heat-map model that accounts for floor height, wall attenuation and the actual client mix. Tri-band Cisco Catalyst 9165 or 9166, Aruba 720/630, Huawei AirEngine 5760/6760, H3C WA7630 or Ruijie RG-AP9861 access points should be placed for cell overlap and controlled transmit power rather than maximum coverage per device.
+
+H3:Segment planning, IoT coexistence and power headroom
+
+Keep 2.4GHz for legacy scanners, badge readers and IoT sensors, and carry primary user, voice and video traffic on 5GHz and 6GHz with MLO where client support exists. Confirm 6GHz availability and Automated Frequency Coordination rules for the deployment market before locking the bill of materials. On the wired side, verify that every access switch delivers IEEE 802.3bt PoE++ with at least twenty percent spare power budget, and that distribution uplinks of 25G or 40G can absorb aggregate AP traffic. Without that wired foundation, 320MHz channels and 4096-QAM deliver little practical benefit.
+
+H3:Staged cutover and measurable acceptance
+
+Replace one pilot floor before touching the entire campus. Schedule cutover outside business hours, keep the previous SSID and authentication profile ready for rollback, and validate compatibility with IP phones, conference bars and handheld terminals. Acceptance should record roaming transition time, packet loss during voice calls, per-AP client counts, co-channel interference, PoE headroom and controller availability. Treat these figures as the baseline for ongoing tuning through Cisco DNA Center, Aruba Central, eSight or the equivalent management platform already operated by the customer.
+
+H3:Managing multi-vendor interoperability
+
+Many enterprises inherit access points from one vendor and switching from another. Before signing off a mixed design, test roaming across controller boundaries, 802.1X authentication with the existing RADIUS servers, VLAN tagging on uplink trunks, and QoS trust behavior for voice and video endpoints. Where a unified management plane is not feasible, document the handoff points between teams and agree on a joint change window so that firmware upgrades on APs, switches and controllers do not break client connectivity.
+
 H2:Frequently Asked Questions
 
 Q:Do we have to replace every switch to move to WiFi 7?
-
 A:Not always. If current switches provide 802.3bt PoE++ and sufficient 2.5G or 10G uplinks, you can keep the core and upgrade only access switches and APs. With 802.3at PoE+ only, replacement is required to unlock full WiFi 7 performance.
 
 Q:Is the 6GHz band available everywhere for WiFi 7 APs?
-
 A:6GHz availability depends on local regulation and AFC requirements. Where 6GHz is restricted, MLO across bands and 320MHz channels in 5GHz can still deliver a measurable upgrade.
 
 Q:Which vendor should a high-density factory choose: Cisco, Aruba or Huawei?
-
 A:Base the choice on the existing management platform and integration needs. Organizations already running DNA Center, Aruba Central or eSight usually achieve lower operational risk by staying within the same ecosystem, validated by an on-site RF survey.
 
 H2:Get a Quote and Selection Support
