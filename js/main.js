@@ -13,26 +13,26 @@ function injectHeader() {
     <header class="header" id="header">
         <div class="header-container">
             <a href="index.html" class="logo">
-                <img src="images/helpyou-logo.png" alt="HELPYOU GROUP" class="logo-img">
+                <img src="images/helpyou-logo-small.png" width="44" height="44" alt="HELPYOU GROUP" class="logo-img">
                 <div class="logo-text">
                     <span class="logo-main">HELPYOU</span>
                     <span class="logo-sub">GROUP CO., LTD.</span>
                 </div>
             </a>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html" class="nav-link" data-page="home" data-i18n="nav_home">首頁</a></li>
-                <li><a href="products.html" class="nav-link" data-page="products" data-i18n="nav_products">產品</a></li>
-                <li><a href="index.html#solutions" class="nav-link" data-page="solutions" data-i18n="nav_solutions">解決方案</a></li>
-                <li><a href="news.html" class="nav-link" data-page="news" data-i18n="nav_news">新聞</a></li>
-                <li><a href="about.html" class="nav-link" data-page="about" data-i18n="nav_about">關於我們</a></li>
-                <li><a href="contact.html" class="nav-link" data-page="contact" data-i18n="nav_contact">聯絡我們</a></li>
-            </ul>
+            <nav class="nav-menu" id="navMenu" aria-label="主導航">
+                <a href="index.html" class="nav-link" data-page="home" data-i18n="nav_home">首頁</a>
+                <a href="products.html" class="nav-link" data-page="products" data-i18n="nav_products">產品</a>
+                <a href="index.html#solutions" class="nav-link" data-page="solutions" data-i18n="nav_solutions">解決方案</a>
+                <a href="news.html" class="nav-link" data-page="news" data-i18n="nav_news">新聞</a>
+                <a href="about.html" class="nav-link" data-page="about" data-i18n="nav_about">關於我們</a>
+                <a href="contact.html" class="nav-link" data-page="contact" data-i18n="nav_contact">聯絡我們</a>
+            </nav>
             <div class="header-actions">
-                <button class="lang-toggle" id="langToggle" onclick="toggleLang()">
+                <button type="button" class="lang-toggle" id="langToggle" onclick="toggleLang()" aria-label="切換語言 / Switch language">
                     <span id="langLabel">English</span>
                 </button>
                 <a href="contact.html" class="btn-quote" data-i18n="nav_getquote">獲取報價</a>
-                <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">&#9776;</button>
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="開啟或關閉選單" aria-controls="navMenu" aria-expanded="false">&#9776;</button>
             </div>
         </div>
     </header>`;
@@ -64,7 +64,7 @@ function injectFooter() {
                         </div>
                     </div>
                     <p class="footer-desc" data-i18n="footer_about">鴻鵬集團有限公司是專業的企業級網路設備分銷商，提供全方位的網路通訊解決方案與技術支援服務。</p>
-                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <div aria-hidden="true" style="display: flex; gap: 12px; flex-wrap: wrap;">
                         ` + footerBrandSpans + `
                     </div>
                 </div>
@@ -87,24 +87,24 @@ function injectFooter() {
                 <div>
                     <h4 data-i18n="footer_contact">聯絡我們</h4>
                     <div class="footer-contact-item">
-                        <span class="icon">&#128205;</span>
+                        <span class="icon" aria-hidden="true">&#128205;</span>
                         <span data-i18n="contact_address_value">九龍新蒲崗太子道東704號新時代工貿商業中心31樓5-11室A03</span>
                     </div>
                     <div class="footer-contact-item">
-                        <span class="icon">&#9993;&#65039;</span>
+                        <span class="icon" aria-hidden="true">&#9993;&#65039;</span>
                         <span><a href="mailto:info@helpyouinfo.com" style="color: rgba(255,255,255,0.6);">info@helpyouinfo.com</a></span>
                     </div>
                     <div class="footer-contact-item">
-                        <span class="icon">&#128222;</span>
-                        <span>086-13713704797</span>
+                        <span class="icon" aria-hidden="true">&#128222;</span>
+                        <span><a href="tel:+8613713704797" style="color: rgba(255,255,255,0.6);">086-13713704797</a></span>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom">
                 <span data-i18n="footer_rights">© 2026 鴻鵬集團有限公司. 保留所有權利.</span>
                 <div>
-                    <a href="#" style="color: rgba(255,255,255,0.6); text-decoration: none; margin-right: 20px;" data-i18n="footer_privacy">隱私政策</a>
-                    <a href="#" style="color: rgba(255,255,255,0.6); text-decoration: none;" data-i18n="footer_terms">服務條款</a>
+                    <a href="privacy.html" style="color: rgba(255,255,255,0.6); text-decoration: none; margin-right: 20px;" data-i18n="footer_privacy">隱私政策</a>
+                    <a href="terms.html" style="color: rgba(255,255,255,0.6); text-decoration: none;" data-i18n="footer_terms">服務條款</a>
                 </div>
             </div>
         </div>
@@ -117,17 +117,66 @@ function injectFooter() {
 }
 
 // ==================== Language Toggle ====================
+function syncLangMeta() {
+    var lang = typeof getLang === 'function' ? getLang() : 'zh-TW';
+    var isEn = lang === 'en';
+    document.documentElement.lang = isEn ? 'en' : 'zh-Hant-HK';
+
+    try {
+        var url = new URL(window.location.href);
+        if (isEn) url.searchParams.set('lang', 'en');
+        else url.searchParams.delete('lang');
+        var clean = url.pathname + url.search + url.hash;
+        window.history.replaceState(null, '', clean);
+
+        var canonical = document.querySelector('link[rel="canonical"]');
+        if (canonical) canonical.href = url.origin + url.pathname + (isEn ? '?lang=en' : '');
+        var ogUrl = document.querySelector('meta[property="og:url"]');
+        if (ogUrl && canonical) ogUrl.content = canonical.href;
+    } catch (e) { /* file:// 或非标准环境下忽略 */ }
+
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc) {
+        if (!isEn) {
+            if (!desc.getAttribute('data-zh-desc')) desc.setAttribute('data-zh-desc', desc.content);
+            desc.content = desc.getAttribute('data-zh-desc');
+        } else {
+            desc.content = 'Helpyou Group Co., Ltd. - Professional enterprise network equipment distributor since 2011. 50+ authorized brands including Cisco, Fortinet, Dell, Juniper, Aruba, HPE, NVIDIA and Yealink.';
+        }
+    }
+    var ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle && isEn) {
+        if (!ogTitle.getAttribute('data-zh-og')) ogTitle.setAttribute('data-zh-og', ogTitle.content);
+        ogTitle.content = document.title;
+    } else if (ogTitle && ogTitle.getAttribute('data-zh-og')) {
+        ogTitle.content = ogTitle.getAttribute('data-zh-og');
+    }
+    var ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) {
+        if (isEn) {
+            if (!ogDesc.getAttribute('data-zh-og-desc')) ogDesc.setAttribute('data-zh-og-desc', ogDesc.content);
+            ogDesc.content = desc ? desc.content : ogDesc.content;
+        } else {
+            if (ogDesc.getAttribute('data-zh-og-desc')) ogDesc.content = ogDesc.getAttribute('data-zh-og-desc');
+            else ogDesc.setAttribute('data-zh-og-desc', ogDesc.content);
+        }
+    }
+}
+
 function toggleLang() {
-    var newLang = currentLang === 'zh-TW' ? 'en' : 'zh-TW';
+    var newLang = (typeof getLang === 'function' ? getLang() : 'zh-TW') === 'zh-TW' ? 'en' : 'zh-TW';
     setLang(newLang);
     var langLabel = document.getElementById('langLabel');
     if (langLabel) langLabel.textContent = t('lang_label');
+    syncLangMeta();
 }
 
 // ==================== Mobile Menu ====================
 function toggleMobileMenu() {
     var navMenu = document.getElementById('navMenu');
+    var btn = document.getElementById('mobileMenuBtn');
     if (navMenu) navMenu.classList.toggle('active');
+    if (btn) btn.setAttribute('aria-expanded', navMenu && navMenu.classList.contains('active') ? 'true' : 'false');
 }
 
 // ==================== Active Nav ====================
@@ -190,29 +239,35 @@ function renderProducts() {
             return '<span class="spec-tag">' + s + '</span>';
         }).join('');
 
-        return '<div class="product-card animate-fade-in-up" onclick="openProductModal(\'' + product.id + '\')">' +
+        var pageUrl = 'product-' + product.id + '.html';
+        var imgHtml = product.image
+            ? '<a href="' + pageUrl + '" aria-label="' + name.replace(/"/g, '&quot;') + ' 完整產品頁"><img class="product-img" src="' + product.image + '" width="400" height="300" alt="' + (product.brand + ' ' + name).replace(/"/g, '&quot;') + '" loading="lazy"></a>'
+            : '<div class="product-image-bg ' + product.brandClass + '" aria-hidden="true"></div>';
+        return '<article class="product-card animate-fade-in-up">' +
             '<div class="product-image">' +
-                (product.image ? '<img class="product-img" src="' + product.image + '" alt="' + product.model + '" loading="lazy">' : '<div class="product-image-bg ' + product.brandClass + '"></div>') +
+                imgHtml +
                 '<span class="product-brand-badge ' + product.brandClass + '">' + product.brand + '</span>' +
             '</div>' +
             '<div class="product-info">' +
                 '<div class="product-category">' + catText + '</div>' +
-                '<h3 class="product-name">' + name + '</h3>' +
+                '<h3 class="product-name"><button type="button" class="product-name-btn" onclick="openProductModal(\'' + product.id + '\')">' + name + '</button></h3>' +
                 '<p class="product-desc">' + desc + '</p>' +
                 '<div class="product-specs">' + specsHtml + '</div>' +
                 '<div class="product-actions">' +
-                    '<button class="btn-inquire" onclick="event.stopPropagation(); inquireProduct(\'' + product.id + '\')">' + t('btn_inquire') + '</button>' +
-                    '<button class="btn-details" onclick="event.stopPropagation(); openProductModal(\'' + product.id + '\')">' + t('btn_details') + '</button>' +
+                    '<button type="button" class="btn-inquire" onclick="inquireProduct(\'' + product.id + '\')">' + t('btn_inquire') + '</button>' +
+                    '<button type="button" class="btn-details" onclick="openProductModal(\'' + product.id + '\')">' + t('btn_details') + '</button>' +
                 '</div>' +
             '</div>' +
-        '</div>';
+        '</article>';
     }).join('');
 }
 
 function setBrandFilter(brand) {
     activeBrandFilter = brand;
     document.querySelectorAll('.brand-filter-btn').forEach(function(btn) {
-        btn.classList.toggle('active', btn.getAttribute('data-brand') === brand);
+        var on = btn.getAttribute('data-brand') === brand;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     renderProducts();
 }
@@ -220,7 +275,9 @@ function setBrandFilter(brand) {
 function setCategoryFilter(category) {
     activeCategoryFilter = category;
     document.querySelectorAll('.category-filter-btn').forEach(function(btn) {
-        btn.classList.toggle('active', btn.getAttribute('data-cat') === category);
+        var on = btn.getAttribute('data-cat') === category;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     renderProducts();
 }
@@ -234,12 +291,12 @@ function initProductFilters() {
     var data = window.productsData || productsData;
 
     // Brand filter buttons
-    var brandHTML = '<button class="brand-filter-btn active" data-brand="all" onclick="setBrandFilter(\'all\')">' + t('filter_all') + '</button>';
+    var brandHTML = '<button type="button" class="brand-filter-btn active" aria-pressed="true" data-brand="all" onclick="setBrandFilter(\'all\')">' + t('filter_all') + '</button>';
     brands.forEach(function(brand) {
         var count = data.filter(function(p) { return p.brand === brand; }).length;
         if (count > 0) {
-            brandHTML += '<button class="brand-filter-btn" data-brand="' + brand + '" onclick="setBrandFilter(\'' + brand + '\')">' +
-                '<span class="brand-dot" style="background: ' + (brandColors[brand] || '#007bff') + '"></span>' +
+            brandHTML += '<button type="button" class="brand-filter-btn" aria-pressed="false" data-brand="' + brand + '" onclick="setBrandFilter(\'' + brand + '\')">' +
+                '<span class="brand-dot" aria-hidden="true" style="background: ' + (brandColors[brand] || '#007bff') + '"></span>' +
                 ' ' + brand + ' (' + count + ')' +
             '</button>';
         }
@@ -248,9 +305,9 @@ function initProductFilters() {
 
     // Category filter buttons
     var categories = ['router', 'switch', 'ap', 'server', 'security', 'video'];
-    var catHTML = '<button class="category-filter-btn active" data-cat="all" onclick="setCategoryFilter(\'all\')">' + t('cat_all') + '</button>';
+    var catHTML = '<button type="button" class="category-filter-btn active" aria-pressed="true" data-cat="all" onclick="setCategoryFilter(\'all\')">' + t('cat_all') + '</button>';
     categories.forEach(function(cat) {
-        catHTML += '<button class="category-filter-btn" data-cat="' + cat + '" onclick="setCategoryFilter(\'' + cat + '\')">' + t('cat_' + cat) + '</button>';
+        catHTML += '<button type="button" class="category-filter-btn" aria-pressed="false" data-cat="' + cat + '" onclick="setCategoryFilter(\'' + cat + '\')">' + t('cat_' + cat) + '</button>';
     });
     catBar.innerHTML = catHTML;
 
@@ -384,17 +441,17 @@ function openProductModal(productId) {
             '📍 ' + (currentLang === 'en' ? 'Service Area' : '服务地区') + '：' + seo.geoRegion + '</div>';
     }
 
-    var modal = '<div class="modal-overlay active" id="productModal" onclick="closeProductModal(event)">' +
+    var modal = '<div class="modal-overlay active" id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle" aria-describedby="productModalDesc" onclick="closeProductModal(event)">' +
         '<div class="modal-content" onclick="event.stopPropagation()">' +
-            '<button class="modal-close" onclick="closeProductModal()">&#10005;</button>' +
+            '<button type="button" class="modal-close" aria-label="關閉產品詳情" onclick="closeProductModal()">&#10005;</button>' +
             '<div class="product-image" style="height: 200px; margin: -40px -40px 24px; border-radius: 16px 16px 0 0;">' +
-                (product.image ? '<img class="product-img" src="' + product.image + '" alt="' + product.model + '">' : '<div class="product-image-bg ' + product.brandClass + '"></div>') +
+                (product.image ? '<img class="product-img" src="' + product.image + '" width="400" height="300" alt="' + (product.brand + ' ' + name).replace(/"/g, '&quot;') + '">' : '<div class="product-image-bg ' + product.brandClass + '" aria-hidden="true"></div>') +
                 '<span class="product-brand-badge ' + product.brandClass + '">' + product.brand + '</span>' +
             '</div>' +
             '<div class="modal-product-brand ' + product.brandClass + '">' + product.brand + '</div>' +
-            '<h2 class="modal-product-name">' + name + '</h2>' +
+            '<h2 class="modal-product-name" id="productModalTitle">' + name + '</h2>' +
             '<div class="modal-product-category">' + catText + ' &middot; ' + product.model + '</div>' +
-            '<p class="modal-product-desc">' + desc + '</p>' +
+            '<p class="modal-product-desc" id="productModalDesc">' + desc + '</p>' +
             '<div class="modal-specs">' +
                 '<h4 data-i18n="modal_specs">' + t('modal_specs') + '</h4>' +
                 specsHtml +
@@ -404,10 +461,10 @@ function openProductModal(productId) {
             geoHtml +
             '<div class="modal-cta">' +
                 '<a href="mailto:info@helpyouinfo.com?subject=' + encodeURIComponent('Inquiry: ' + product.brand + ' ' + product.model) + '" class="btn-email">' +
-                    '&#9993;&#65039; ' + t('modal_inquire_email') +
+                    '<span aria-hidden="true">&#9993;&#65039;</span> ' + t('modal_inquire_email') +
                 '</a>' +
-                '<a href="https://wa.me/8613713704797?text=' + encodeURIComponent('Inquiry: ' + product.brand + ' ' + product.model) + '" target="_blank" class="btn-whatsapp">' +
-                    '&#128172; ' + t('modal_inquire_whatsapp') +
+                '<a href="https://wa.me/8613713704797?text=' + encodeURIComponent('Inquiry: ' + product.brand + ' ' + product.model) + '" target="_blank" rel="noopener" class="btn-whatsapp">' +
+                    '<span aria-hidden="true">&#128172;</span> ' + t('modal_inquire_whatsapp') +
                 '</a>' +
             '</div>' +
         '</div>' +
@@ -417,8 +474,24 @@ function openProductModal(productId) {
     var existing = document.getElementById('productModal');
     if (existing) existing.remove();
 
+    window._modalReturnFocus = document.activeElement;
     document.body.insertAdjacentHTML('beforeend', modal);
     document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', handleModalKeydown);
+    var closeBtn = document.querySelector('#productModal .modal-close');
+    if (closeBtn) closeBtn.focus();
+}
+
+function handleModalKeydown(e) {
+    var modal = document.getElementById('productModal');
+    if (!modal) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeProductModal(); return; }
+    if (e.key !== 'Tab') return;
+    var focusable = modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    if (!focusable.length) return;
+    var first = focusable[0], last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 }
 
 function closeProductModal(event) {
@@ -429,6 +502,11 @@ function closeProductModal(event) {
     if (modal) {
         modal.remove();
         document.body.style.overflow = '';
+        document.removeEventListener('keydown', handleModalKeydown);
+        if (window._modalReturnFocus && typeof window._modalReturnFocus.focus === 'function') {
+            window._modalReturnFocus.focus();
+        }
+        window._modalReturnFocus = null;
     }
     // 恢复原始 SEO meta
     if (_seoBackup.title) { document.title = _seoBackup.title; _seoBackup.title = null; }
@@ -440,6 +518,8 @@ function closeProductModal(event) {
     }
     var jsonLd = document.getElementById('product-jsonld');
     if (jsonLd) jsonLd.remove();
+    if (typeof applyTranslations === 'function') applyTranslations();
+    syncLangMeta();
 }
 
 function inquireProduct(productId) {
@@ -557,8 +637,13 @@ document.addEventListener('DOMContentLoaded', function() {
     injectHeader();
     injectFooter();
 
-    // Initialize language
+    // Initialize language (URL ?lang= takes precedence for crawlable language URLs)
+    try {
+        var urlLang = new URLSearchParams(window.location.search).get('lang');
+        if (urlLang === 'en' || urlLang === 'zh-TW') localStorage.setItem('hy_lang', urlLang);
+    } catch (e) { /* ignore */ }
     initLang();
+    syncLangMeta();
 
     // Update language label
     var langLabel = document.getElementById('langLabel');
@@ -606,6 +691,8 @@ document.addEventListener('DOMContentLoaded', function() {
         link.addEventListener('click', function() {
             var navMenu = document.getElementById('navMenu');
             if (navMenu) navMenu.classList.remove('active');
+            var btn = document.getElementById('mobileMenuBtn');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
         });
     });
 

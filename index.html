@@ -3,15 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
     <meta name="description" content="鴻鵬集團有限公司 - 專業網路設備分銷商，代理Cisco、Fortinet、Dell、Juniper、Aruba、HPE、Huawei、H3C、NVIDIA、Yealink等50+品牌網路設備">
     <meta name="keywords" content="網路設備,IT設備,交換機,路由器,伺服器,無線AP,視訊會議,Cisco,Fortinet,Dell,Juniper,Aruba,HPE,Huawei,H3C,NVIDIA,Yealink,香港">
     <title data-i18n="title_home">鴻鵬集團有限公司 - 專業網路設備分銷商 | 企業網路解決方案</title>
+    <link rel="canonical" href="https://www.helpyouinfo.com/">
+    <link rel="alternate" hreflang="zh-Hant-HK" href="https://www.helpyouinfo.com/">
+    <link rel="alternate" hreflang="en" href="https://www.helpyouinfo.com/?lang=en">
+    <link rel="alternate" hreflang="x-default" href="https://www.helpyouinfo.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HELPYOU GROUP CO., LTD.">
+    <meta property="og:locale" content="zh_HK">
+    <meta property="og:title" content="鴻鵬集團有限公司 - 專業網路設備分銷商 | 企業網路解決方案">
+    <meta property="og:description" content="專注於企業級網路通訊設備、無線系統、AI運算伺服器及智慧會議解決方案。50+授權品牌，一站式採購服務。">
+    <meta property="og:url" content="https://www.helpyouinfo.com/">
+    <meta property="og:image" content="https://www.helpyouinfo.com/images/hero-bg-hk.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.helpyouinfo.com/#organization",
+          "name": "Helpyou Group Co., Ltd. (鴻鵬集團有限公司)",
+          "url": "https://www.helpyouinfo.com/",
+          "logo": "https://www.helpyouinfo.com/images/helpyou-logo-small.png",
+          "email": "info@helpyouinfo.com",
+          "telephone": "+86-137-1370-4797",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Unit A03, Rooms 5-11, 31/F, New Trend Centre, 704 Prince Edward Road East, San Po Kong, Kowloon",
+            "addressLocality": "Hong Kong, China",
+            "addressCountry": "CN"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+86-137-1370-4797",
+            "email": "info@helpyouinfo.com",
+            "contactType": "sales",
+            "availableLanguage": ["zh-Hant", "en"]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.helpyouinfo.com/#website",
+          "url": "https://www.helpyouinfo.com/",
+          "name": "HELPYOU GROUP",
+          "publisher": { "@id": "https://www.helpyouinfo.com/#organization" },
+          "inLanguage": ["zh-Hant-HK", "en"]
+        }
+      ]
+    }
+    </script>
 </head>
 <body data-page="home">
+    <a class="skip-link" href="#main">跳至主要內容</a>
     <div id="header-placeholder"></div>
 
+    <main id="main">
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-container">
@@ -30,7 +84,7 @@
                 </div>
             </div>
             <div class="hero-visual">
-                <img class="hero-scene-img" src="images/hero-bg-hk.jpg" alt="Hong Kong Skyline with Data Center & AI Network">
+                <img class="hero-scene-img" src="images/hero-bg-hk.jpg" width="1216" height="832" fetchpriority="high" alt="中國香港天際線與資料中心、AI網路示意圖">
             </div>
         </div>
     </section>
@@ -59,7 +113,8 @@
 
     <!-- Brand Marquee -->
     <div class="brand-marquee">
-        <div class="brand-marquee-track">
+        <p class="sr-only">合作品牌：Cisco、Fortinet、Dell、Juniper、Aruba、HPE、Huawei、H3C、NVIDIA、Yealink</p>
+        <div class="brand-marquee-track" aria-hidden="true">
             <span class="brand-marquee-item" style="font-size: 1.2rem; font-weight: 700; color: var(--text-dark); margin: 0 24px;">Cisco</span>
             <span class="brand-marquee-item" style="font-size: 1.2rem; font-weight: 700; color: var(--text-dark); margin: 0 24px;">Fortinet</span>
             <span class="brand-marquee-item" style="font-size: 1.2rem; font-weight: 700; color: var(--text-dark); margin: 0 24px;">Dell</span>
@@ -92,32 +147,32 @@
             </div>
             <div class="category-grid">
                 <a href="products.html" class="category-card" style="text-decoration: none; color: inherit;">
-                    <div class="category-icon">&#127760;</div>
+                    <div class="category-icon" aria-hidden="true">&#127760;</div>
                     <div class="category-title" data-i18n="cat_router">企業級路由器</div>
                     <div class="category-desc" data-i18n="cat_router_desc">Cisco、Fortinet、Juniper等企業級路由解決方案，確保安全可靠的網路連接</div>
                 </a>
                 <a href="products.html" class="category-card" style="text-decoration: none; color: inherit;">
-                    <div class="category-icon">&#128279;</div>
+                    <div class="category-icon" aria-hidden="true">&#128279;</div>
                     <div class="category-title" data-i18n="cat_switch">網路交換機</div>
                     <div class="category-desc" data-i18n="cat_switch_desc">二/三層管理型交換機，支援PoE、10G、資料中心等多元應用場景</div>
                 </a>
                 <a href="products.html" class="category-card" style="text-decoration: none; color: inherit;">
-                    <div class="category-icon">&#128246;</div>
+                    <div class="category-icon" aria-hidden="true">&#128246;</div>
                     <div class="category-title" data-i18n="cat_ap">無線AP設備</div>
                     <div class="category-desc" data-i18n="cat_ap_desc">WiFi 6/7 企業級無線接入點，提供高密度、無縫漫遊的無線覆蓋解決方案</div>
                 </a>
                 <a href="products.html" class="category-card" style="text-decoration: none; color: inherit;">
-                    <div class="category-icon">&#128241;</div>
+                    <div class="category-icon" aria-hidden="true">&#128241;</div>
                     <div class="category-title" data-i18n="cat_video">視訊會議系統</div>
                     <div class="category-desc" data-i18n="cat_video_desc">Yealink、Poly、Grandstream等視訊會議終端，打造智慧協作辦公環境</div>
                 </a>
                 <a href="products.html" class="category-card" style="text-decoration: none; color: inherit;">
-                    <div class="category-icon">&#128421;&#65039;</div>
+                    <div class="category-icon" aria-hidden="true">&#128421;&#65039;</div>
                     <div class="category-title" data-i18n="cat_server">AI運算伺服器</div>
                     <div class="category-desc" data-i18n="cat_server_desc">NVIDIA GPU伺服器、Dell/HPE AI平台，滿足AI推理與訓練的運算需求</div>
                 </a>
                 <a href="products.html" class="category-card" style="text-decoration: none; color: inherit;">
-                    <div class="category-icon">&#128737;&#65039;</div>
+                    <div class="category-icon" aria-hidden="true">&#128737;&#65039;</div>
                     <div class="category-title" data-i18n="cat_security">網路安全設備</div>
                     <div class="category-desc" data-i18n="cat_security_desc">防火牆、VPN、入侵防禦等安全設備，全方位保護企業網路安全</div>
                 </a>
@@ -134,42 +189,42 @@
             </div>
             <div class="features-grid">
                 <div class="feature-card">
-                    <div class="feature-icon">&#127970;</div>
+                    <div class="feature-icon" aria-hidden="true">&#127970;</div>
                     <h3 class="feature-title" style="font-size: 1.2rem; font-weight: 700; margin-bottom: 10px;">Enterprise Networking</h3>
                     <p class="feature-desc" style="font-size: 0.95rem; color: var(--text-medium);">
                         <span data-i18n="solutions_networking_desc">企業網路基礎設施解決方案，包括核心交換、邊界路由、無線覆蓋和網路安全，為企業打造穩定高效的網路環境。</span>
                     </p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">&#128451;&#65039;</div>
+                    <div class="feature-icon" aria-hidden="true">&#128451;&#65039;</div>
                     <h3 class="feature-title" style="font-size: 1.2rem; font-weight: 700; margin-bottom: 10px;">Data Center Solutions</h3>
                     <p class="feature-desc" style="font-size: 0.95rem; color: var(--text-medium);">
                         <span data-i18n="solutions_datacenter_desc">數據中心伺服器、存儲和網路的一體化解決方案，支持虛擬化、雲計算和大數據應用場景。</span>
                     </p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">&#128274;</div>
+                    <div class="feature-icon" aria-hidden="true">&#128274;</div>
                     <h3 class="feature-title" style="font-size: 1.2rem; font-weight: 700; margin-bottom: 10px;">Network Security</h3>
                     <p class="feature-desc" style="font-size: 0.95rem; color: var(--text-medium);">
                         <span data-i18n="solutions_security_desc">網路安全解決方案，包括下一代防火牆、入侵防禦系統和VPN，保障企業網路安全。</span>
                     </p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">&#128246;</div>
+                    <div class="feature-icon" aria-hidden="true">&#128246;</div>
                     <h3 class="feature-title" style="font-size: 1.2rem; font-weight: 700; margin-bottom: 10px;">Wireless Solutions</h3>
                     <p class="feature-desc" style="font-size: 0.95rem; color: var(--text-medium);">
                         <span data-i18n="solutions_wireless_desc">Wi-Fi 6/7無線網路解決方案，涵蓋AP部署、控制器管理和網路優化，適合各種室內外場景。</span>
                     </p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">&#9729;&#65039;</div>
+                    <div class="feature-icon" aria-hidden="true">&#9729;&#65039;</div>
                     <h3 class="feature-title" style="font-size: 1.2rem; font-weight: 700; margin-bottom: 10px;">AI Computing</h3>
                     <p class="feature-desc" style="font-size: 0.95rem; color: var(--text-medium);">
                         <span data-i18n="solutions_ai_desc">AI運算平台解決方案，提供GPU伺服器、AI推理與訓練平台，加速企業智能化轉型。</span>
                     </p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">&#128230;</div>
+                    <div class="feature-icon" aria-hidden="true">&#128230;</div>
                     <h3 class="feature-title" style="font-size: 1.2rem; font-weight: 700; margin-bottom: 10px;">Supply Chain & Logistics</h3>
                     <p class="feature-desc" style="font-size: 0.95rem; color: var(--text-medium);">
                         <span data-i18n="solutions_supply_desc">全球IT設備採購和供應鏈服務，提供從選型、採購到國際物流配送的一站式服務。</span>
@@ -194,13 +249,13 @@
                     <div style="font-size: 0.85rem; color: var(--text-light); margin-top: 10px;" data-i18n="news_1_date">2026-07-15</div>
                 </div>
                 <div class="feature-card" style="text-align: left;">
-                    <div style="display: inline-block; background: rgba(0,179,136,0.1); color: #00b388; padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; margin-bottom: 12px;" data-i18n="news_tag_2">公司動態</div>
+                    <div style="display: inline-block; background: rgba(0,179,136,0.1); color: #047857; padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; margin-bottom: 12px;" data-i18n="news_tag_2">公司動態</div>
                     <h3 class="feature-title" style="font-size: 1.15rem; font-weight: 700; margin-bottom: 10px;" data-i18n="news_2_title">與NVIDIA深化AI運算合作</h3>
                     <p class="feature-desc" style="font-size: 0.95rem; color: var(--text-medium);" data-i18n="news_2_desc">公司與NVIDIA深化AI運算領域合作，擴大GPU伺服器產品線，為客戶提供更完整的AI基礎架構解決方案。</p>
                     <div style="font-size: 0.85rem; color: var(--text-light); margin-top: 10px;" data-i18n="news_2_date">2026-06-20</div>
                 </div>
                 <div class="feature-card" style="text-align: left;">
-                    <div style="display: inline-block; background: rgba(255,127,0,0.1); color: #ff7f00; padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; margin-bottom: 12px;" data-i18n="news_tag_3">行業趨勢</div>
+                    <div style="display: inline-block; background: rgba(255,127,0,0.1); color: #b45309; padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; margin-bottom: 12px;" data-i18n="news_tag_3">行業趨勢</div>
                     <h3 class="feature-title" style="font-size: 1.15rem; font-weight: 700; margin-bottom: 10px;" data-i18n="news_3_title">2026企業網路安全趨勢報告</h3>
                     <p class="feature-desc" style="font-size: 0.95rem; color: var(--text-medium);" data-i18n="news_3_desc">隨著網路威脅日益複雜，下一代防火牆與零信任架構成為企業安全標配。了解最新網路安全趨勢與防護策略。</p>
                     <div style="font-size: 0.85rem; color: var(--text-light); margin-top: 10px;" data-i18n="news_3_date">2026-05-08</div>
@@ -224,32 +279,32 @@
             </div>
             <div class="features-grid">
                 <div class="feature-card">
-                    <div class="feature-icon">&#9989;</div>
+                    <div class="feature-icon" aria-hidden="true">&#9989;</div>
                     <h3 class="feature-title" data-i18n="why_1_title">豐富產業經驗</h3>
                     <p class="feature-desc" data-i18n="why_1_desc">深耕網路設備分銷領域多年，累積豐富的產業經驗與供應鏈資源，為客戶提供專業建議</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">&#127881;</div>
+                    <div class="feature-icon" aria-hidden="true">&#127881;</div>
                     <h3 class="feature-title" data-i18n="why_2_title">50+授權品牌</h3>
                     <p class="feature-desc" data-i18n="why_2_desc">與全球50+知名品牌建立直接授權合作，確保產品100%原裝正貨，享有完整原廠保固</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">&#127757;</div>
+                    <div class="feature-icon" aria-hidden="true">&#127757;</div>
                     <h3 class="feature-title" data-i18n="why_3_title">全球物流服務</h3>
                     <p class="feature-desc" data-i18n="why_3_desc">擁有完整進出口資質，與國際物流夥伴合作，確保貨物安全、快速送達全球各地</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">&#128193;</div>
+                    <div class="feature-icon" aria-hidden="true">&#128193;</div>
                     <h3 class="feature-title" data-i18n="why_4_title">一站式服務</h3>
                     <p class="feature-desc" data-i18n="why_4_desc">從產品諮詢、方案設計到售後支援，提供全方位一站式服務，節省您的採購時間與成本</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">&#128176;</div>
+                    <div class="feature-icon" aria-hidden="true">&#128176;</div>
                     <h3 class="feature-title" data-i18n="why_5_title">競爭力價格</h3>
                     <p class="feature-desc" data-i18n="why_5_desc">直接與品牌廠商合作，省去中間環節，為客戶提供最具競爭力的價格與靈活的付款方式</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">&#129518;</div>
+                    <div class="feature-icon" aria-hidden="true">&#129518;</div>
                     <h3 class="feature-title" data-i18n="value_6_title">品質承諾</h3>
                     <p class="feature-desc" data-i18n="value_6_desc">嚴格的品質管控體系，確保每一件產品都符合最高標準</p>
                 </div>
@@ -281,6 +336,7 @@
             </div>
             <div style="border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
                 <iframe
+                    title="公司地址地圖：九龍新蒲崗太子道東704號新時代工貿商業中心"
                     src="https://maps.google.com/maps?q=New+Trend+Centre+704+Prince+Edward+Road+East+San+Po+Kong+Kowloon+Hong+Kong&t=&z=16&ie=UTF8&iwloc=&output=embed"
                     width="100%"
                     height="400"
@@ -295,6 +351,8 @@
             </div>
         </div>
     </section>
+
+    </main>
 
     <div id="footer-placeholder"></div>
 
